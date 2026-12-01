@@ -26,7 +26,7 @@ Cada elemento das matrizes de um elétron abre nove contribuições primitivas. 
 
 ## Conferência rápida
 
-Em **Ciclo SCF → Numérico**, a geometria inicial de 1,4 bohr deve apresentar energia total de aproximadamente **−1,11671433 Eₕ** após a convergência. Em **Laboratório**, execute a varredura de 0,6 a 4 bohr com 45 pontos. O mínimo refinado deve ficar próximo de **1,34592 bohr**, com **−1,11750589 Eₕ**.
+Em **Ciclo SCF → Numérico**, a geometria inicial de 1,0 bohr deve apresentar energia total de aproximadamente **−1,06599946 Eₕ** após a convergência. Em **Laboratório**, execute a varredura de 0,6 a 4 bohr com 45 pontos. O mínimo refinado deve ficar próximo de **1,34592 bohr**, com **−1,11750589 Eₕ**.
 
 - `npm run test:unit` executa os testes unitários de álgebra linear com matrizes sintéticas.
 - `npm test` executa a suíte completa, com os casos unitários e a validação científica. Os dados necessários aos testes já estão em `tests/`.

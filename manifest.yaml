@@ -21,7 +21,7 @@ scientific_scope:
   method: RHF
   basis: STO-3G
   default_distance_bohr: 1.0
-  reference_total_energy_hartree: -1.11671433
+  reference_total_energy_hartree: -1.06599946
 exports:
   - CSV
   - JSON

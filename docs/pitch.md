@@ -2,7 +2,7 @@
 
 **Trilha Inovação · Duração estimada de 6 min 15 s**
 
-Antes de gravar, inicie o projeto com `npm start` usando Node.js 20 ou superior. Abra o [HF Explorer local](http://127.0.0.1:4173) na distância inicial de 1,4 bohr. Deixe abertos o terminal, a especificação e a auditoria. Use a janela do app e os arquivos indicados nas cenas, mantendo as fontes didáticas originais e a conversa fora do enquadramento.
+Antes de gravar, inicie o projeto com `npm start` usando Node.js 20 ou superior. Abra o [HF Explorer local](http://127.0.0.1:4173) e calcule a geometria de 1,4 bohr para reproduzir o caso de referência da aula. Deixe abertos o terminal, a especificação e a auditoria. Use a janela do app e os arquivos indicados nas cenas, mantendo as fontes didáticas originais e a conversa fora do enquadramento.
 
 ## 0:00–0:50 · Contexto e problema
 

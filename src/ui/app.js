@@ -20,7 +20,7 @@ const modesText = [
 ];
 const perspectives = [['concept','Conceitual'],['math','Matemático'],['numeric','Numérico']];
 const scfOperations = ['P','G','F','FX','transformed','eps','Cp','C','Pout'];
-const initialResult = calculate(1.4);
+const initialResult = calculate(1.0);
 const state = {
   mode:0, stage:0, perspective:'concept', result:initialResult,
   oneKey:'S', row:0, col:1, primitive:0, coreOrigin:null, eri:'AAAA', eriTerm:0, eriOpen:false, boysArgument:1,
