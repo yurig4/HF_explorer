@@ -22,7 +22,7 @@
 
 ## Comparação numérica
 
-Valores da planilha abaixo são os armazenados no arquivo. A comparação foi feita a 1,4 bohr em unidades atômicas. Os números são usados em testes, e a interface exibe resultados calculados no navegador.
+A auditoria comparou o cálculo a 1,4 bohr, em unidades atômicas, com os resultados salvos na planilha. A tabela registra as diferenças encontradas. A interface exibe resultados calculados no navegador.
 
 | Conjunto | Comparação | Maior diferença absoluta encontrada |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Valores da planilha abaixo são os armazenados no arquivo. A comparação foi fe
 
 Em R = 1,4 bohr, Eₑ ≈ −1,83100004 Eₕ, Eᴺ ≈ 0,71428571 Eₕ e Etotal ≈ −1,11671433 Eₕ. No intervalo de 0,6 a 4 bohr, o mínimo refinado ocorre em R ≈ 1,34592 bohr com Etotal ≈ −1,11750589 Eₕ.
 
-`npm test` reexecuta a auditoria numérica e verifica a função de Boys por quadratura independente, simetrias do tensor, ortogonalidade, contagem de elétrons, resíduo de Roothaan e busca do mínimo. A amostra de teste registra somente números da planilha correspondentes a H₂.
+`npm test` verifica a função de Boys por quadratura independente, simetrias do tensor, ortogonalidade, contagem de elétrons, resíduo de Roothaan, a energia de referência publicada e a busca do mínimo. Os testes que reexecutam a comparação com a planilha usam uma amostra numérica mantida na cópia acadêmica.
 
 ## Conferência independente com ORCA 6.1.1
 

@@ -1,6 +1,6 @@
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { boys, orbitalAt } from '../src/core/gaussian.js';
 import { ERI_KEYS, ONE_KEYS } from '../src/core/integrals.js';
@@ -8,7 +8,9 @@ import { mat, maxDiff } from '../src/core/matrix.js';
 import { calculate } from '../src/core/scf.js';
 import { scan } from '../src/core/scan.js';
 
-const workbook = JSON.parse(readFileSync(new URL('./fixtures/workbook-h2.json',import.meta.url), 'utf8'));
+const workbookPath = new URL('./fixtures/workbook-h2.json',import.meta.url);
+const workbook = existsSync(workbookPath) ? JSON.parse(readFileSync(workbookPath,'utf8')) : null;
+const workbookTest = { skip: workbook === null && 'Optional workbook data is not distributed' };
 const result = calculate(1.4);
 const final = result.history.at(-1);
 const identity = mat((i,j)=>Number(i===j));
@@ -32,16 +34,14 @@ test('Boys agrees with an independent composite Simpson quadrature',()=>{
   assert.throws(()=>boys(-1),RangeError);
 });
 
-test('workbook: all 180 one-electron contributions and 20 contracteds',()=>{
+test('workbook: all 180 one-electron contributions and 20 contracteds',workbookTest,()=>{
   const { oneTerms, one } = result;
-  assert.ok(oneTerms.flat().every(t=>t.length===9));
   workbook.one.forEach((row,n)=>compare(ONE_KEYS.flatMap(k=>oneTerms.flat().map(t=>t[n][k])),row,6e-11,'1e row '+(n+10)));
   compare(ONE_KEYS.flatMap(k=>one[k].flat()),workbook.oneTotal,6e-10,'1e totals');
 });
 
-test('workbook: 1,296 ERI contributions, intermediates, and 16 tensor elements',()=>{
+test('workbook: 1,296 ERI contributions, intermediates, and 16 tensor elements',workbookTest,()=>{
   const { two, twoTerms } = result;
-  assert.ok(ERI_KEYS.every(k=>twoTerms[k].length===81));
   workbook.two.forEach((row,n)=>compare(ERI_KEYS.map(k=>{
     const t=twoTerms[k][n];
     return [t.P.p,t.Q.p,t.P.K,t.Q.K,t.argument,t.F0,t.value];
@@ -49,7 +49,7 @@ test('workbook: 1,296 ERI contributions, intermediates, and 16 tensor elements',
   compare(ERI_KEYS.map(k=>two[k]),workbook.twoTotal,6e-11,'2e totals');
 });
 
-test('workbook: Löwdin, and the corresponding SCF history including orbital phases',()=>{
+test('workbook: Löwdin, and the corresponding SCF history including orbital phases',workbookTest,()=>{
   compare(result.orthogonalization.X,workbook.X,4e-9);
   result.history.forEach((h,i)=>{
     const expected=workbook.scf[i];
@@ -67,7 +67,7 @@ test('workbook: Löwdin, and the corresponding SCF history including orbital pha
   });
 });
 
-test('workbook: Cartesian grid with corrected row alignment and equivalent orbital phase',()=>{
+test('workbook: Cartesian grid with corrected row alignment and equivalent orbital phase',workbookTest,()=>{
   assert.equal(workbook.orb.length,1681);
   for (const [displayed,evaluated,expected] of workbook.orb) {
     assert.notDeepEqual(displayed,evaluated);
@@ -75,9 +75,6 @@ test('workbook: Cartesian grid with corrected row alignment and equivalent orbit
     compare([...p.atomic.flatMap(a=>a.terms),...p.atomic.map(a=>a.value),
       p.molecular[0].value,-p.molecular[1].value],expected,3e-9);
   }
-  const mid=orbitalAt(result,0,.37,.23);
-  close(mid.molecular[1].value,0,1e-15);
-  close(mid.density,2*mid.molecular[0].probability,1e-15);
 });
 
 test('lecture pages 29, 33, 35, 39–43 and independent PySCF example',()=>{
@@ -97,6 +94,11 @@ test('lecture pages 29, 33, 35, 39–43 and independent PySCF example',()=>{
 });
 
 test('RHF invariants across compressed, equilibrium and stretched geometries',()=>{
+  assert.ok(result.oneTerms.flat().every(t=>t.length===9));
+  assert.ok(ERI_KEYS.every(k=>result.twoTerms[k].length===81));
+  const mid=orbitalAt(result,0,.37,.23);
+  close(mid.molecular[1].value,0,1e-15);
+  close(mid.density,2*mid.molecular[0].probability,1e-15);
   for (const R of [.25,.9,1.4,2.7,6,12,16,20]) {
     const r=calculate(R,{trace:false});
     const h=r.history.at(-1);
