@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HF Explorer</title><meta name="description" content="Laboratório educacional de Hartree–Fock para H₂.">
+<link rel="stylesheet" href="./src/ui/style.css"></head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead"><div class="brand"><span class="atom" aria-hidden="true">⚛</span><div><strong>HF Explorer</strong><span>Explorador educacional de Hartree–Fock</span></div></div><span class="model">H₂ <i></i> RHF <i></i> STO-3G</span></header>
+<div class="shell">
+<aside><h2>Etapas do método</h2><nav id="stages" aria-label="Etapas do método"></nav></aside>
+<main id="conteudo">
+<div class="toolbar"><div class="segments" id="modes" role="group" aria-label="Modo de uso"></div></div>
+<section class="geometry-panel" aria-labelledby="geometry-title">
+  <div>
+    <h2 id="geometry-title">Geometria ativa</h2>
+    <div id="geometry-result" aria-live="polite"></div>
+  </div>
+  <div class="geometry-controls">
+    <form id="geometry">
+      <div><label for="distance">Distância internuclear (bohr)</label>
+        <input id="distance" inputmode="decimal" required value="1,4"></div>
+      <button class="primary">Calcular</button>
+    </form>
+    <div class="actions" id="geometry-actions"></div>
+  </div>
+</section>
+<p id="error" role="alert" hidden></p>
+<div id="view"></div>
+<div class="footer-nav" id="footer"></div>
+</main>
+</div>
+<script type="module" src="./src/ui/app.js"></script>
+</body></html>
