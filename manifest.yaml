@@ -20,7 +20,7 @@ scientific_scope:
   molecule: H2
   method: RHF
   basis: STO-3G
-  default_distance_bohr: 1.4
+  default_distance_bohr: 1.0
   reference_total_energy_hartree: -1.11671433
 exports:
   - CSV
